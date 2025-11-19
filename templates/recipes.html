@@ -1,0 +1,26 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Recipes</h2>
+<p>These are simple demo recipes stored in the database.</p>
+<div class="card-list">
+    {% for recipe in recipes %}
+    <article class="card">
+        <h3>{{ recipe.title }}</h3>
+        <p>{{ recipe.description }}</p>
+        <p><strong>Calories:</strong> {{ recipe.calories }} kcal</p>
+        {% if recipe.carbs is not none %}
+        <p><strong>Carbs:</strong> {{ recipe.carbs }} g</p>
+        {% endif %}
+        {% if recipe.fat is not none %}
+        <p><strong>Fat:</strong> {{ recipe.fat }} g</p>
+        {% endif %}
+        {% if recipe.ingredients %}
+        <p><strong>Ingredients:</strong> {{ recipe.ingredients }}</p>
+        {% endif %}
+    </article>
+    {% else %}
+    <p>No recipes available yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

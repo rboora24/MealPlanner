@@ -1,0 +1,26 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Welcome, {{ current_user.display_name }}!</h2>
+
+<section class="dashboard-grid">
+    <div class="card">
+        <h3>Your weekly plan</h3>
+        <p>This demo shows available recipes. In a full version you could drag recipes into days of the week.</p>
+        <ul>
+            {% for recipe in recipes %}
+            <li>{{ recipe.title }} – {{ recipe.calories }} kcal</li>
+            {% endfor %}
+        </ul>
+        <a class="btn btn-secondary" href="{{ url_for('recipes') }}">View all recipes</a>
+    </div>
+
+    <div class="card">
+        <h3>Quick links</h3>
+        <ul class="link-list">
+            <li><a href="{{ url_for('supermarket') }}">Go to supermarket view</a></li>
+            <li><a href="{{ url_for('cart') }}">View your cart</a></li>
+        </ul>
+    </div>
+</section>
+{% endblock %}

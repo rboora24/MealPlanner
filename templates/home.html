@@ -1,0 +1,19 @@
+
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <h2>Plan your healthy week in minutes</h2>
+    <p>Create an account, browse recipes, and connect your plan to a simple supermarket-style shopping cart.</p>
+
+    {% if not current_user.is_authenticated %}
+    <div class="hero-actions">
+        <a class="btn" href="{{ url_for('register') }}">Get started</a>
+        <a class="btn btn-secondary" href="{{ url_for('login') }}">Log in</a>
+    </div>
+    {% else %}
+    <div class="hero-actions">
+        <a class="btn" href="{{ url_for('dashboard') }}">Go to your dashboard</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

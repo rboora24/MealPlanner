@@ -1,0 +1,35 @@
+
+{% extends "base.html" %}
+{% block content %}
+<h2>Online supermarket</h2>
+<p>Browse the demo products and add them to your cart.</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Category</th>
+            <th>Price (£)</th>
+            <th>Stock</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for product in products %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.category }}</td>
+            <td>{{ "%.2f"|format(product.price) }}</td>
+            <td>{{ product.stock }}</td>
+            <td>
+                <form method="post" action="{{ url_for('add_to_cart', product_id=product.id) }}">
+                    <button type="submit" class="btn btn-small">Add to cart</button>
+                </form>
+            </td>
+        </tr>
+    {% else %}
+        <tr><td colspan="5">No products available.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
